@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Shah - Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles to complement Tailwind */
+        body {
+            background-color: #0a192f;
+            color: #ccd6f6;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .section-heading {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #ccd6f6;
+        }
+        .section-heading::after {
+            content: '';
+            display: block;
+            position: relative;
+            top: 2px;
+            width: 150px;
+            height: 1px;
+            margin-left: 20px;
+            background-color: #233554;
+        }
+        .accent-color {
+            color: #64ffda;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #64ffda;
+        }
+        .other-project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .other-project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px -15px rgba(2,12,27,0.7);
+        }
+        /* Project image overlay */
+        .project-image-container::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0a192f;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+        .project-image-container:hover::after {
+            opacity: 0.2;
+        }
+        /* Social links sidebar */
+        .social-sidebar {
+            position: fixed;
+            bottom: 0;
+            left: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .social-sidebar::after {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 90px;
+            background-color: #a8b2d1;
+        }
+        .social-sidebar a {
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .social-sidebar a:hover {
+            transform: translateY(-3px);
+            color: #64ffda;
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Social Links Sidebar -->
+    <div class="social-sidebar hidden md:flex">
+        <a href="https://github.com/rajshah9305" target="_blank" rel="noopener noreferrer" class="text-[#a8b2d1]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+    </div>
+
+    <div class="flex flex-col min-h-screen">
+        <!-- Header -->
+        <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out px-6 md:px-12 py-4">
+            <nav class="flex justify-between items-center max-w-7xl mx-auto">
+                <a href="#" class="text-2xl font-bold accent-color z-10">RS</a>
+                <div class="hidden md:flex items-center space-x-8 text-sm">
+                    <a href="#about" class="nav-link"><span class="accent-color">01.</span> About</a>
+                    <a href="#projects" class="nav-link"><span class="accent-color">02.</span> Projects</a>
+                    <a href="#contact" class="nav-link"><span class="accent-color">03.</span> Contact</a>
+                    <a href="#" class="border border-[#64ffda] text-[#64ffda] px-4 py-2 rounded-md hover:bg-[#64ffda] hover:text-[#0a192f] transition-colors">Resume</a>
+                </div>
+                 <!-- Mobile Menu Button -->
+                <div class="md:hidden z-10">
+                    <button id="mobile-menu-button" class="text-[#64ffda]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+        </header>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-[#112240] z-40 flex flex-col items-center justify-center space-y-8 text-lg">
+             <a href="#about" class="nav-link mobile-nav-link"><span class="accent-color">01.</span> About</a>
+             <a href="#projects" class="nav-link mobile-nav-link"><span class="accent-color">02.</span> Projects</a>
+             <a href="#contact" class="nav-link mobile-nav-link"><span class="accent-color">03.</span> Contact</a>
+             <a href="#" class="border border-[#64ffda] text-[#64ffda] px-6 py-3 rounded-md hover:bg-[#64ffda] hover:text-[#0a192f] transition-colors mt-4">Resume</a>
+        </div>
+
+        <main class="flex-grow px-6 md:px-24 lg:px-48">
+            <!-- Hero Section -->
+            <section id="hero" class="min-h-screen flex flex-col justify-center max-w-4xl mx-auto reveal">
+                <p class="text-lg accent-color mb-4">Hi, my name is</p>
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-[#ccd6f6]">Raj Shah.</h1>
+                <h2 class="text-4xl sm:text-6xl md:text-7xl font-bold text-[#8892b0] mt-2">I build things for the web.</h2>
+                <p class="mt-6 max-w-xl text-[#8892b0]">
+                    I'm a software engineer specializing in building (and occasionally designing) exceptional digital experiences. Currently, I’m focused on building accessible, human-centered products.
+                </p>
+                <div class="mt-12">
+                    <a href="mailto:rajshah.example@gmail.com" class="text-[#64ffda] border border-[#64ffda] px-8 py-4 rounded-md hover:bg-[#64ffda] hover:text-[#0a192f] transition-colors text-lg">
+                        Get In Touch
+                    </a>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="py-24 max-w-4xl mx-auto reveal">
+                <h2 class="section-heading">About Me</h2>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-12">
+                    <div class="md:col-span-3 text-[#8892b0] space-y-4">
+                        <p>
+                            Hello! I'm Raj, a passionate developer with a knack for creating elegant solutions in the least amount of time. My journey in web development started back in high school when I decided to build a custom website for a local business — this taught me a lot about both design and development!
+                        </p>
+                        <p>
+                            Fast-forward to today, and I’ve had the privilege of working at a start-up, a huge corporation, and a student-led design studio. My main focus these days is building products and leading projects for our clients at Upstatement.
+                        </p>
+                        <p>Here are a few technologies I’ve been working with recently:</p>
+                        <ul class="grid grid-cols-2 gap-2 text-sm">
+                            <li class="flex items-center"><span class="accent-color mr-2">▹</span>JavaScript (ES6+)</li>
+                            <li class="flex items-center"><span class="accent-color mr-2">▹</span>React & Next.js</li>
+                            <li class="flex items-center"><span class="accent-color mr-2">▹</span>TypeScript</li>
+                            <li class="flex items-center"><span class="accent-color mr-2">▹</span>Node.js</li>
+                            <li class="flex items-center"><span class="accent-color mr-2">▹</span>Tailwind CSS</li>
+                            <li class="flex items-center"><span class="accent-color mr-2">▹</span>Figma</li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="relative group w-full max-w-sm mx-auto">
+                            <div class="absolute -inset-0.5 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                            <img class="relative w-full h-80 object-cover rounded-lg object-top" src="rajshah.jpg" alt="Raj Shah" onerror="this.onerror=null;this.src='rajshah.jpg';">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="py-24 max-w-5xl mx-auto reveal">
+                <h2 class="section-heading">Some Things I've Built</h2>
+                
+                <!-- Featured Project 1 -->
+                <div class="grid grid-cols-12 gap-4 items-center mb-20 reveal">
+                    <div class="col-span-12 md:col-span-7 relative">
+                        <div class="bg-[#112240] p-8 rounded-lg shadow-lg z-10 relative">
+                            <p class="text-sm accent-color mb-2">Featured Project</p>
+                            <h3 class="text-2xl font-bold text-[#ccd6f6] mb-4">Aura Cosmic Weave Redesign</h3>
+                            <p class="text-[#8892b0]">A modern, responsive website redesign featuring cosmic aesthetics and smooth animations. Built with Next.js and Tailwind CSS, showcasing advanced UI/UX design principles.</p>
+                            <ul class="flex flex-wrap text-sm text-[#8892b0] mt-4 mb-6 space-x-4">
+                                <li>Next.js</li>
+                                <li>TypeScript</li>
+                                <li>Tailwind CSS</li>
+                                <li>Vercel</li>
+                            </ul>
+                            <div class="flex items-center space-x-4">
+                                <a href="https://github.com/rajshah9305/auuuraaa" target="_blank" rel="noopener noreferrer" class="text-[#a8b2d1] hover:accent-color transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                </a>
+                                <a href="https://v0-aura-cosmic-weave-redesign.vercel.app" target="_blank" rel="noopener noreferrer" class="text-[#a8b2d1] hover:accent-color transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15,3 21,3 21,9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block md:col-span-5">
+                        <a href="https://github.com/rajshah9305/auuuraaa" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden project-image-container">
+                            <img src="aura.png" alt="Aura Cosmic Weave Redesign" class="w-full h-64 object-cover">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Project 2 -->
+                <div class="grid grid-cols-12 gap-4 items-center mb-20 reveal">
+                     <div class="hidden md:block md:col-span-5">
+                        <a href="https://github.com/rajshah9305/scraper_advanced" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden project-image-container">
+                            <img src="webscrapper.png" alt="Elite Web Scraper" class="w-full h-64 object-cover">
+                        </a>
+                    </div>
+                    <div class="col-span-12 md:col-span-7 relative text-right">
+                        <div class="bg-[#112240] p-8 rounded-lg shadow-lg z-10 relative">
+                            <p class="text-sm accent-color mb-2">Featured Project</p>
+                            <h3 class="text-2xl font-bold text-[#ccd6f6] mb-4">Elite Web Scraper</h3>
+                            <p class="text-[#8892b0]">A sophisticated web scraping tool with advanced anti-detection capabilities, designed for efficiency and scalability.</p>
+                            <ul class="flex flex-wrap justify-end text-sm text-[#8892b0] mt-4 mb-6 space-x-4">
+                                <li>Python</li>
+                                <li>Selenium</li>
+                                <li>Scrapy</li>
+                                <li>Proxy Rotation</li>
+                            </ul>
+                            <div class="flex items-center justify-end space-x-4">
+                                <a href="https://github.com/rajshah9305/scraper_advanced" target="_blank" rel="noopener noreferrer" class="text-[#a8b2d1] hover:accent-color transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Noteworthy Projects -->
+                <div class="text-center mt-24 reveal">
+                    <h3 class="text-2xl font-bold text-[#ccd6f6]">Other Noteworthy Projects</h3>
+                    <a href="https://github.com/rajshah9305" target="_blank" rel="noopener noreferrer" class="accent-color hover:underline mt-2 inline-block">view the archive</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+                    <!-- Project: Avant Studio -->
+                    <div class="bg-[#112240] p-6 rounded-lg shadow-lg other-project-card reveal">
+                        <a href="https://github.com/rajshah9305/Avant-studio" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden project-image-container mb-4">
+                           <img src="avantstudio.png" alt="Avant Studio Project" class="w-full h-48 object-cover rounded-lg">
+                        </a>
+                        <h3 class="text-xl font-bold text-[#ccd6f6] mb-2">Avant Studio</h3>
+                        <p class="text-[#8892b0] text-sm mb-4">A sleek website for a design studio, focused on crafting inspiring digital experiences with seamless functionality.</p>
+                        <div class="flex flex-wrap text-xs text-[#8892b0] space-x-3">
+                            <span>React</span><span>Framer Motion</span><span>Styled Components</span>
+                        </div>
+                    </div>
+                     <!-- Project: Fanpage -->
+                    <div class="bg-[#112240] p-6 rounded-lg shadow-lg other-project-card reveal">
+                         <a href="https://github.com/rajshah9305/fanpage" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden project-image-container mb-4">
+                            <img src="fanpage.png" alt="Megan Fox Fanpage" class="w-full h-48 object-cover rounded-lg">
+                        </a>
+                        <h3 class="text-xl font-bold text-[#ccd6f6] mb-2">Megan Fox Fanpage</h3>
+                        <p class="text-[#8892b0] text-sm mb-4">A dynamic and visually rich fanpage concept with a futuristic, classified mission theme.</p>
+                        <div class="flex flex-wrap text-xs text-[#8892b0] space-x-3">
+                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                        </div>
+                    </div>
+                     <!-- Project: Batteryyy -->
+                    <div class="bg-[#112240] p-6 rounded-lg shadow-lg other-project-card reveal">
+                         <a href="https://github.com/rajshah9305/Batteryyy" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden project-image-container mb-4">
+                            <img src="battery.png" alt="Financial Battery Dashboard" class="w-full h-48 object-cover rounded-lg">
+                        </a>
+                        <h3 class="text-xl font-bold text-[#ccd6f6] mb-2">Batteryyy</h3>
+                        <p class="text-[#8892b0] text-sm mb-4">A clean utility to check your device's battery status using the Web Battery API. Features a minimalist interface.</p>
+                        <div class="flex flex-wrap text-xs text-[#8892b0] space-x-3">
+                            <span>JavaScript</span><span>HTML5</span><span>Battery API</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-24 text-center max-w-2xl mx-auto reveal">
+                <p class="accent-color mb-2">04. What’s Next?</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-[#ccd6f6] mb-4">Get In Touch</h2>
+                <p class="text-[#8892b0] mb-8">
+                    My inbox is always open. Whether you have a question or just want to say hi, I’ll try my best to get back to you!
+                </p>
+                <a href="mailto:rajshah.example@gmail.com" class="text-[#64ffda] border border-[#64ffda] px-8 py-4 rounded-md hover:bg-[#64ffda] hover:text-[#0a192f] transition-colors text-lg">
+                    Say Hello
+                </a>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-6 text-center text-xs text-[#8892b0] space-y-2">
+            <div class="md:hidden flex justify-center space-x-6 mb-4">
+                 <a href="https://github.com/rajshah9305" target="_blank" rel="noopener noreferrer" class="text-[#a8b2d1] hover:accent-color">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+            </div>
+            <p>Designed & Built by Raj Shah</p>
+            <p>Inspired by Brittany Chiang's portfolio design.</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        // Import three.js from a CDN
+        import * as THREE from 'https://cdn.skypack.dev/three@0.132.2';
+
+        // --- 3D Background Scene ---
+        let scene, camera, renderer, stars;
+
+        function init() {
+            // Scene
+            scene = new THREE.Scene();
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+            camera.position.z = 1;
+            camera.rotation.x = Math.PI / 2;
+
+            // Renderer
+            const canvas = document.getElementById('bg-canvas');
+            renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            
+            // Starfield
+            const starGeo = new THREE.BufferGeometry();
+            const starVertices = [];
+            for (let i = 0; i < 6000; i++) {
+                const x = (Math.random() - 0.5) * 2000;
+                const y = (Math.random() - 0.5) * 2000;
+                const z = (Math.random() - 0.5) * 2000;
+                starVertices.push(x, y, z);
+            }
+            starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+            
+            let starMaterial = new THREE.PointsMaterial({
+                color: 0xaaaaaa,
+                size: 0.7,
+            });
+
+            stars = new THREE.Points(starGeo, starMaterial);
+            scene.add(stars);
+
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize, false);
+            
+            // Start animation
+            animate();
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function animate() {
+            // Animate stars
+            stars.rotation.z += 0.0002;
+
+            // Render scene
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        init();
+
+        // --- Scroll Animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // --- Header Scroll Effect ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-[#0a192f]/80', 'shadow-lg', 'backdrop-blur-sm');
+            } else {
+                header.classList.remove('bg-[#0a192f]/80', 'shadow-lg', 'backdrop-blur-sm');
+            }
+        });
+        
+        // --- Mobile Menu ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+    </script>
+</body>
+</html>
